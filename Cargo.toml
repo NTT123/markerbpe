@@ -1,0 +1,23 @@
+[package]
+name = "markerbpe"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "A byte-level tokenizer with markers for word starts and capitals"
+repository = "https://github.com/NTT123/markerbpe"
+publish = false
+# The source archive holds the extension's code; dev/ and tests/ stay in the repository.
+include = ["/src/**/*.rs", "/Cargo.toml", "/Cargo.lock"]
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+rayon = "1.12"
+rustc-hash = "2.1"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

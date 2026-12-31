@@ -1,0 +1,55 @@
+[build-system]
+requires = ["maturin>=1.10,<2"]
+build-backend = "maturin"
+
+[project]
+name = "markerbpe"
+version = "0.1.0"
+description = "A byte-level tokenizer with markers for word starts and capitals"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "NTT123" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["tokenizer", "bpe", "nlp", "language-model"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+# Training uses Hugging Face's BPE trainer, which the tokenizers 1.0 line no longer has.
+train = ["tokenizers>=0.22,<0.24"]
+
+[project.scripts]
+markerbpe = "markerbpe.cli:main"
+
+[project.urls]
+Repository = "https://github.com/NTT123/markerbpe"
+
+[dependency-groups]
+dev = ["pytest>=8", "tokenizers>=0.22,<0.24"]
+# dev/plot_results.py and dev/animate.py
+docs = ["matplotlib>=3.8", "pillow>=10"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "markerbpe._core"
+exclude = [{ path = "dev/**/*", format = "sdist" }, { path = ".github/**/*", format = "sdist" }]
+
+[tool.uv]
+# Rebuild the extension when the Rust code changes.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+    { file = "src/**/*.rs" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

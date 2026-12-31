@@ -1,0 +1,324 @@
+{
+ "about": "Four 8-layer transformers, one per tokenizer, with the same forward compute per byte of text, each reading the same 1.2 GB of FineWeb-Edu once (seed 0). Each point is a model kept during training, scored on a 5 MB sample of the evaluation text (compression ratio = 8 / bits per byte), on all 67,000 BLiMP pairs and on all 5,197 ARC-Easy questions. eval_compression_ratio is the final model on the whole 200 MB evaluation split; test_compression_ratio on 200 MB of held-out text, read once.",
+ "cooldown_start_gb": 0.9602,
+ "blimp_error": 0.007,
+ "arc_easy_questions": 5197,
+ "runs": [
+  {
+   "label": "markerbpe",
+   "eval_compression_ratio": 7.2503,
+   "test_compression_ratio": 7.273,
+   "points": [
+    {
+     "gb": 0.1001,
+     "compression_ratio": 5.6204,
+     "blimp": 0.67723,
+     "arc_easy": 0.35213
+    },
+    {
+     "gb": 0.2001,
+     "compression_ratio": 5.9606,
+     "blimp": 0.70655,
+     "arc_easy": 0.39273
+    },
+    {
+     "gb": 0.3002,
+     "compression_ratio": 6.1328,
+     "blimp": 0.71363,
+     "arc_easy": 0.40571
+    },
+    {
+     "gb": 0.4002,
+     "compression_ratio": 6.2472,
+     "blimp": 0.72816,
+     "arc_easy": 0.40398
+    },
+    {
+     "gb": 0.5002,
+     "compression_ratio": 6.3289,
+     "blimp": 0.74921,
+     "arc_easy": 0.41101
+    },
+    {
+     "gb": 0.6002,
+     "compression_ratio": 6.3907,
+     "blimp": 0.74588,
+     "arc_easy": 0.42294
+    },
+    {
+     "gb": 0.7003,
+     "compression_ratio": 6.4449,
+     "blimp": 0.74856,
+     "arc_easy": 0.42784
+    },
+    {
+     "gb": 0.8003,
+     "compression_ratio": 6.4899,
+     "blimp": 0.7481,
+     "arc_easy": 0.43102
+    },
+    {
+     "gb": 0.9003,
+     "compression_ratio": 6.5301,
+     "blimp": 0.74973,
+     "arc_easy": 0.43313
+    },
+    {
+     "gb": 1.0003,
+     "compression_ratio": 6.6095,
+     "blimp": 0.75995,
+     "arc_easy": 0.43448
+    },
+    {
+     "gb": 1.1003,
+     "compression_ratio": 6.7816,
+     "blimp": 0.75938,
+     "arc_easy": 0.45526
+    },
+    {
+     "gb": 1.2002,
+     "compression_ratio": 6.9139,
+     "blimp": 0.76875,
+     "arc_easy": 0.45901
+    }
+   ]
+  },
+  {
+   "label": "BPE with word rules",
+   "eval_compression_ratio": 7.0924,
+   "test_compression_ratio": 7.116,
+   "points": [
+    {
+     "gb": 0.1001,
+     "compression_ratio": 5.4591,
+     "blimp": 0.65634,
+     "arc_easy": 0.34443
+    },
+    {
+     "gb": 0.2001,
+     "compression_ratio": 5.7984,
+     "blimp": 0.6839,
+     "arc_easy": 0.37964
+    },
+    {
+     "gb": 0.3002,
+     "compression_ratio": 5.9709,
+     "blimp": 0.70022,
+     "arc_easy": 0.39465
+    },
+    {
+     "gb": 0.4002,
+     "compression_ratio": 6.0844,
+     "blimp": 0.71028,
+     "arc_easy": 0.39754
+    },
+    {
+     "gb": 0.5002,
+     "compression_ratio": 6.1762,
+     "blimp": 0.713,
+     "arc_easy": 0.40725
+    },
+    {
+     "gb": 0.6002,
+     "compression_ratio": 6.2441,
+     "blimp": 0.70727,
+     "arc_easy": 0.40687
+    },
+    {
+     "gb": 0.7003,
+     "compression_ratio": 6.2972,
+     "blimp": 0.73984,
+     "arc_easy": 0.41957
+    },
+    {
+     "gb": 0.8003,
+     "compression_ratio": 6.3444,
+     "blimp": 0.73863,
+     "arc_easy": 0.4213
+    },
+    {
+     "gb": 0.9003,
+     "compression_ratio": 6.3843,
+     "blimp": 0.7319,
+     "arc_easy": 0.42659
+    },
+    {
+     "gb": 1.0003,
+     "compression_ratio": 6.4623,
+     "blimp": 0.7439,
+     "arc_easy": 0.42457
+    },
+    {
+     "gb": 1.1003,
+     "compression_ratio": 6.6375,
+     "blimp": 0.74986,
+     "arc_easy": 0.45257
+    },
+    {
+     "gb": 1.2002,
+     "compression_ratio": 6.7678,
+     "blimp": 0.76219,
+     "arc_easy": 0.46209
+    }
+   ]
+  },
+  {
+   "label": "BPE, no word rules",
+   "eval_compression_ratio": 6.8096,
+   "test_compression_ratio": 6.8316,
+   "points": [
+    {
+     "gb": 0.1001,
+     "compression_ratio": 5.1603,
+     "blimp": 0.62559,
+     "arc_easy": 0.32586
+    },
+    {
+     "gb": 0.2001,
+     "compression_ratio": 5.5186,
+     "blimp": 0.66157,
+     "arc_easy": 0.35049
+    },
+    {
+     "gb": 0.3002,
+     "compression_ratio": 5.699,
+     "blimp": 0.67244,
+     "arc_easy": 0.35915
+    },
+    {
+     "gb": 0.4002,
+     "compression_ratio": 5.8221,
+     "blimp": 0.69033,
+     "arc_easy": 0.3527
+    },
+    {
+     "gb": 0.5002,
+     "compression_ratio": 5.9097,
+     "blimp": 0.70555,
+     "arc_easy": 0.37137
+    },
+    {
+     "gb": 0.6002,
+     "compression_ratio": 5.9853,
+     "blimp": 0.68899,
+     "arc_easy": 0.38599
+    },
+    {
+     "gb": 0.7003,
+     "compression_ratio": 6.0438,
+     "blimp": 0.70075,
+     "arc_easy": 0.37704
+    },
+    {
+     "gb": 0.8003,
+     "compression_ratio": 6.0912,
+     "blimp": 0.71049,
+     "arc_easy": 0.38464
+    },
+    {
+     "gb": 0.9003,
+     "compression_ratio": 6.1366,
+     "blimp": 0.72296,
+     "arc_easy": 0.38859
+    },
+    {
+     "gb": 1.0003,
+     "compression_ratio": 6.2154,
+     "blimp": 0.7186,
+     "arc_easy": 0.3935
+    },
+    {
+     "gb": 1.1003,
+     "compression_ratio": 6.3847,
+     "blimp": 0.72121,
+     "arc_easy": 0.40754
+    },
+    {
+     "gb": 1.2002,
+     "compression_ratio": 6.5124,
+     "blimp": 0.73602,
+     "arc_easy": 0.42236
+    }
+   ]
+  },
+  {
+   "label": "Bytes, no tokenizer",
+   "eval_compression_ratio": 6.5428,
+   "test_compression_ratio": 6.5599,
+   "points": [
+    {
+     "gb": 0.1001,
+     "compression_ratio": 5.0631,
+     "blimp": 0.61734,
+     "arc_easy": 0.2944
+    },
+    {
+     "gb": 0.2001,
+     "compression_ratio": 5.412,
+     "blimp": 0.63954,
+     "arc_easy": 0.30421
+    },
+    {
+     "gb": 0.3002,
+     "compression_ratio": 5.5827,
+     "blimp": 0.67317,
+     "arc_easy": 0.32211
+    },
+    {
+     "gb": 0.4002,
+     "compression_ratio": 5.6856,
+     "blimp": 0.67504,
+     "arc_easy": 0.31403
+    },
+    {
+     "gb": 0.5002,
+     "compression_ratio": 5.7682,
+     "blimp": 0.69205,
+     "arc_easy": 0.3223
+    },
+    {
+     "gb": 0.6002,
+     "compression_ratio": 5.8337,
+     "blimp": 0.69835,
+     "arc_easy": 0.32567
+    },
+    {
+     "gb": 0.7003,
+     "compression_ratio": 5.8777,
+     "blimp": 0.69965,
+     "arc_easy": 0.3325
+    },
+    {
+     "gb": 0.8003,
+     "compression_ratio": 5.927,
+     "blimp": 0.7032,
+     "arc_easy": 0.33712
+    },
+    {
+     "gb": 0.9003,
+     "compression_ratio": 5.9654,
+     "blimp": 0.70699,
+     "arc_easy": 0.33769
+    },
+    {
+     "gb": 1.0003,
+     "compression_ratio": 6.0332,
+     "blimp": 0.71437,
+     "arc_easy": 0.33981
+    },
+    {
+     "gb": 1.1003,
+     "compression_ratio": 6.1716,
+     "blimp": 0.72714,
+     "arc_easy": 0.35059
+    },
+    {
+     "gb": 1.2002,
+     "compression_ratio": 6.2888,
+     "blimp": 0.73622,
+     "arc_easy": 0.35482
+    }
+   ]
+  }
+ ]
+}
